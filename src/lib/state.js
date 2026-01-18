@@ -10,23 +10,16 @@ export let statistics = {
   totalGames: 0
 };
 
-// Load existing statistics if available
 export function loadStatistics() {
-  try {
-    if (existsSync(STATS_FILE)) {
-      const data = readFileSync(STATS_FILE, 'utf8');
-      statistics = JSON.parse(data);
+  if (existsSync(STATS_FILE)) {
+    try {
+      statistics = JSON.parse(readFileSync(STATS_FILE, 'utf8'));
+    } catch {
+      console.log(chalk.yellow('⚠️ Could not read stats file. Starting fresh.'));
     }
-  } catch (error) {
-    console.log(chalk.yellow('No existing statistics found. Starting fresh.'));
   }
 }
 
-// Save statistics to file
 export function saveStatistics() {
-  try {
-    writeFileSync(STATS_FILE, JSON.stringify(statistics, null, 2));
-  } catch (error) {
-    console.error(chalk.red('Error saving statistics:', error.message));
-  }
+  writeFileSync(STATS_FILE, JSON.stringify(statistics, null, 2));
 }
